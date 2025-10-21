@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="carlikebot_ros2_control" params="name prefix">
+
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <plugin>ros2_control_drive/CarlikeBotSystemHardware</plugin>
+        <param name="example_param_hw_start_duration_sec">0</param>
+        <param name="example_param_hw_stop_duration_sec">3.0</param>
+        <param name="drive_port_sens">/dev/ttyACM1</param>
+        <param name="drive_port">/dev/ttyACM0</param>
+        <param name="drive_baudrate">9600</param>
+        <param name="drive_baudrate_sens">9600</param>
+        <param name="drive_timeout_ms">25</param>
+        <param name="drive_timeout_ms_sens">25</param>
+        <param name="enc_counts_per_rev">30</param> <!-- resolution of Encoder is 0.46m, radius of wheel 50mm, value before:30-->
+        <param name="drive_scale">20</param>
+        <param name="steering_scale">918.43</param>
+      </hardware>
+      <joint name="${prefix}virtual_front_wheel_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      </joint>
+     
+     
+      <joint name="${prefix}virtual_rear_wheel_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+      </joint>
+    
+    
+    </ros2_control>
+
+  </xacro:macro>
+
+</robot>

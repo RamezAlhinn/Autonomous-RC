@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!-- 4 Wheel Robot with front steering and rear drive -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="carlikebot_robot">
+  <xacro:arg name="prefix" default="" />
+
+  <xacro:include filename="$(find ros2_control_demo_description)/carlikebot/urdf/carlikebot_description.urdf.xacro" />
+
+  <!-- Import Rviz colors -->
+  <xacro:include filename="$(find ros2_control_demo_description)/carlikebot/urdf/carlikebot.materials.xacro" />
+
+  <!-- Import carlikebot ros2_control description -->
+  <xacro:include filename="$(find ros2_control_drive)/ros2_control/carlikebot.ros2_control.xacro" />
+  <!-- Add lidar-->
+  <joint name="lidar_joint" type="fixed">
+	  <origin xyz="${0.25} 0 0" rpy="${pi} ${pi} 0"/>
+    <parent link="base_link"/>
+    <child link="base_lidar"/>
+  </joint>
+  <!-- Laser -->
+  <link name="base_lidar">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+    <box size="0.1 0.1 0.1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1e-5" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+  </link>
+  <!-- Base Footprint link and joint-->
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed"> 
+    <parent link="base_link"/>
+    <child link="base_footprint" />
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:carlikebot prefix="$(arg prefix)" />
+
+  <xacro:carlikebot_ros2_control
+    name="CarlikeBot" prefix="$(arg prefix)" />
+
+</robot>
